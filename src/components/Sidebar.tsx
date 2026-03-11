@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { LayoutDashboard, Film, Settings, Bot, Webhook, Headphones, Brain, Cpu } from "lucide-react";
+import { LayoutDashboard, Film, Settings, Bot, Webhook, Headphones, Brain, Cpu, Wand2, FolderOpen, Share2, Clapperboard, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -11,11 +11,16 @@ export default function Sidebar() {
     const menu = [
         { name: "Dashboard", href: "/", icon: <LayoutDashboard className="w-5 h-5" /> },
         { name: "Remotion Studio", href: "/remotion", icon: <Film className="w-5 h-5" /> },
+        { name: "Timeline Builder", href: "/timeline", icon: <Clapperboard className="w-5 h-5" /> },
+        { name: "Script Generator", href: "/generator", icon: <Wand2 className="w-5 h-5" /> },
+        { name: "Asset Library", href: "/assets", icon: <FolderOpen className="w-5 h-5" /> },
+        { name: "Social Publish", href: "/publish", icon: <Share2 className="w-5 h-5" /> },
         { name: "AntiGravity CLI", href: "/antigravity", icon: <Bot className="w-5 h-5" /> },
         { name: "Auphonic Enhancements", href: "/auphonic", icon: <Headphones className="w-5 h-5" /> },
         { name: "Hugging Face", href: "/huggingface", icon: <Brain className="w-5 h-5" /> },
         { name: "ModelScope", href: "/modelscope", icon: <Cpu className="w-5 h-5" /> },
         { name: "MCP Connections", href: "/mcp", icon: <Webhook className="w-5 h-5" /> },
+        { name: "Team Settings", href: "/team", icon: <Users className="w-5 h-5" /> },
         { name: "Settings", href: "/settings", icon: <Settings className="w-5 h-5" /> },
     ];
 
