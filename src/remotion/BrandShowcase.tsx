@@ -1,0 +1,88 @@
+import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig, Img, Sequence } from "remotion";
+
+export const BrandShowcase: React.FC<{
+    titleText: string;
+    titleColor: string;
+    logoUrl: string;
+}> = ({ titleText, titleColor, logoUrl }) => {
+    const frame = useCurrentFrame();
+    const { fps } = useVideoConfig();
+
+    // Entrance animation for logo
+    const logoScale = spring({
+        frame,
+        fps,
+        config: {
+            damping: 12,
+            stiffness: 200,
+        },
+    });
+
+    // Fade-up animation for text
+    const titleOpacity = interpolate(frame, [15, 30], [0, 1], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+    });
+    const titleY = interpolate(frame, [15, 30], [50, 0], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+    });
+
+    // Background glow animation
+    const glowOpacity = interpolate(frame, [0, 60], [0.3, 0.8], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+    });
+
+    return (
+        <AbsoluteFill style={{ backgroundColor: "#09090b", justifyContent: "center", alignItems: "center", overflow: "hidden" }}>
+            {/* Background Ambience */}
+            <div
+                style={{
+                    position: "absolute",
+                    width: "800px",
+                    height: "800px",
+                    background: `radial-gradient(circle, ${titleColor}40 0%, transparent 70%)`,
+                    opacity: glowOpacity,
+                    filter: "blur(100px)",
+                }}
+            />
+
+            {/* Composition */}
+            <Sequence from={0}>
+                <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+                    <div style={{ transform: `scale(${logoScale})`, marginBottom: "40px" }}>
+                        {/* Using a placeholder or passed URL for the logo */}
+                        {logoUrl ? (
+                            <Img src={logoUrl} style={{ width: "200px", height: "200px", borderRadius: "20%" }} />
+                        ) : (
+                            <div
+                                style={{
+                                    width: "200px",
+                                    height: "200px",
+                                    backgroundColor: titleColor,
+                                    borderRadius: "20%",
+                                    boxShadow: `0 0 40px ${titleColor}80`
+                                }}
+                            />
+                        )}
+                    </div>
+
+                    <h1
+                        style={{
+                            fontFamily: "Inter, sans-serif",
+                            fontSize: "80px",
+                            fontWeight: 800,
+                            color: "#ffffff",
+                            opacity: titleOpacity,
+                            transform: `translateY(${titleY}px)`,
+                            textAlign: "center"
+                        }}
+                    >
+                        {titleText}
+                    </h1>
+                </AbsoluteFill>
+            </Sequence>
+        </AbsoluteFill>
+    );
+};
