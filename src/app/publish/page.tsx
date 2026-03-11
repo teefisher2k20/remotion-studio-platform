@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Share2, FileVideo, Youtube, Instagram, Twitter, CheckCircle2 } from "lucide-react";
 import Sidebar from "@/components/Sidebar";
 
@@ -11,6 +10,19 @@ export default function SocialPublishPage() {
         { id: "instagram", name: "Instagram Reels", icon: <Instagram className="w-6 h-6 text-white" />, color: "bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 hover:opacity-90 border-transparent", connected: false },
         { id: "twitter", name: "X (Twitter)", icon: <Twitter className="w-6 h-6 text-white" />, color: "bg-blue-400 hover:bg-blue-500 border-blue-400", connected: false },
     ];
+
+    const [isPublishing, setIsPublishing] = useState(false);
+    const [isPublished, setIsPublished] = useState(false);
+
+    const handlePublish = () => {
+        setIsPublishing(true);
+        // Simulate API call to social platforms via MCP or custom endpoints
+        setTimeout(() => {
+            setIsPublishing(false);
+            setIsPublished(true);
+            setTimeout(() => setIsPublished(false), 3000);
+        }, 2000);
+    };
 
     return (
         <div className="flex h-screen bg-[#09090b] text-white overflow-hidden">
@@ -48,8 +60,15 @@ export default function SocialPublishPage() {
                                         className="w-full bg-black/50 border border-white/10 rounded-xl p-4 text-white placeholder:text-zinc-600 focus:outline-none focus:border-pink-500/50 focus:ring-1 focus:ring-pink-500/50 resize-none font-medium"
                                     />
                                 </div>
-                                <button disabled className="w-full py-3 bg-zinc-800 text-zinc-500 font-medium rounded-xl cursor-not-allowed transition-colors">
-                                    Publish Now
+                                <button
+                                    onClick={handlePublish}
+                                    disabled={isPublishing || isPublished}
+                                    className={`w-full py-3 font-medium rounded-xl transition-colors ${isPublished ? 'bg-green-600 text-white' :
+                                        isPublishing ? 'bg-zinc-700 text-zinc-300 cursor-not-allowed' :
+                                            'bg-pink-600 hover:bg-pink-700 text-white'
+                                        }`}
+                                >
+                                    {isPublished ? "Published!" : isPublishing ? "Publishing..." : "Publish Now"}
                                 </button>
                             </div>
                         </div>

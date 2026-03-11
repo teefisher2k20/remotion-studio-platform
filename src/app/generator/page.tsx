@@ -1,33 +1,57 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { Wand2, Send, Bot, User, Sparkles, Loader2, Play } from "lucide-react";
+import { Send, Bot, User, Sparkles, Loader2, Play } from "lucide-react";
 import Sidebar from "@/components/Sidebar";
 
 export default function ScriptGeneratorPage() {
     const [prompt, setPrompt] = useState("");
     const [isGenerating, setIsGenerating] = useState(false);
-    const [messages, setMessages] = useState([
+    type Message = { role: string; content: string; hasActions?: boolean };
+    const [messages, setMessages] = useState<Message[]>([
         { role: "assistant", content: "Hi! I'm your AI Director. What kind of video are we creating today?" }
     ]);
 
-    const handleGenerate = () => {
+    const handleGenerate = async () => {
         if (!prompt) return;
 
-        const newMessages = [...messages, { role: "user", content: prompt }];
+        const newMessages: Message[] = [...messages, { role: "user", content: prompt }];
         setMessages(newMessages);
         setPrompt("");
         setIsGenerating(true);
 
-        setTimeout(() => {
+        try {
+            const response = await fetch('/api/huggingface', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    model: 'meta-llama/Meta-Llama-3-8B-Instruct',
+                    inputs: prompt,
+                    task: 'text-generation'
+                })
+            });
+            const data = await response.json();
+
+            let assistantResponse = data.output;
+            if (Array.isArray(data.output) && data.output.length > 0 && data.output[0].generated_text) {
+                assistantResponse = data.output[0].generated_text;
+            }
+
             setMessages([...newMessages, {
                 role: "assistant",
-                content: "I've drafted a 3-scene structure for your concept.\n\n**Scene 1 (0:00 - 0:05): The Hook**\nVisual: Fast zoom into the product with dynamic typography.\nCopy: 'Tired of the same old morning routine?'\n\n**Scene 2 (0:05 - 0:12): The Solution**\nVisual: Slow motion pour with warm color grading.\nCopy: 'Awaken your senses with [Brand Name].'\n\n**Scene 3 (0:12 - 0:15): The CTA**\nVisual: Logo reveal and website URL.\nCopy: 'Shop now and get 20% off.'",
-                hasActions: true
+                content: assistantResponse || "Failed to generate script.",
+                hasActions: response.ok && data.success
             }]);
+        } catch (error) {
+            console.error("Error generating script:", error);
+            setMessages([...newMessages, {
+                role: "assistant",
+                content: "I'm sorry, there was a connection error while trying to generate the script.",
+                hasActions: false
+            }]);
+        } finally {
             setIsGenerating(false);
-        }, 2000);
+        }
     };
 
     return (
@@ -57,7 +81,7 @@ export default function ScriptGeneratorPage() {
                                 </div>
                                 <div className={`px-5 py-4 rounded-2xl text-sm ${msg.role === 'user' ? 'bg-blue-600/20 border border-blue-500/20 text-white' : 'bg-white/5 border border-white/10 text-zinc-200'} whitespace-pre-wrap leading-relaxed shadow-lg`}>
                                     {msg.content}
-                                    {(msg as any).hasActions && (
+                                    {msg.hasActions && (
                                         <div className="mt-4 pt-4 border-t border-white/10 flex gap-3">
                                             <button className="px-3 py-1.5 bg-white text-black rounded text-xs font-semibold flex items-center gap-1.5 hover:bg-zinc-200 transition-colors">
                                                 <Play className="w-3 h-3 fill-current" /> Send to Remotion Timeline

@@ -8,6 +8,26 @@ import Sidebar from "@/components/Sidebar";
 export default function TimelineBuilderPage() {
     const [isPlaying, setIsPlaying] = useState(false);
     const [zoom, setZoom] = useState(1);
+    const [isExporting, setIsExporting] = useState(false);
+
+    const handleExport = async () => {
+        setIsExporting(true);
+        try {
+            const response = await fetch('/api/render', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ titleText: "Timeline Export", titleColor: "#8b5cf6" }),
+            });
+            if (response.ok) {
+                alert("Timeline exported successfully! Check the dashboard or Video Renders view for the output.");
+            }
+        } catch (error) {
+            console.error("Export error:", error);
+            alert("Export connection error.");
+        } finally {
+            setIsExporting(false);
+        }
+    };
 
     const tracks = [
         { id: "video", name: "Video", icon: <Clapperboard className="w-4 h-4" />, color: "bg-blue-500", clips: [{ id: 1, start: 0, duration: 40, name: "Intro.mp4" }, { id: 2, start: 40, duration: 60, name: "Product_Shot.mp4" }] },
@@ -27,8 +47,12 @@ export default function TimelineBuilderPage() {
                         <h1 className="text-2xl font-bold tracking-tight">Timeline Builder</h1>
                         <p className="text-zinc-400 text-sm mt-1">Visually sequence your Remotion clips.</p>
                     </div>
-                    <button className="px-4 py-2 bg-white text-black font-medium rounded-md hover:bg-zinc-200 transition-colors text-sm">
-                        Export Timeline
+                    <button
+                        onClick={handleExport}
+                        disabled={isExporting}
+                        className="px-4 py-2 bg-white text-black font-medium rounded-md hover:bg-zinc-200 transition-colors text-sm disabled:opacity-50"
+                    >
+                        {isExporting ? "Exporting..." : "Export Timeline"}
                     </button>
                 </header>
 
