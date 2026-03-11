@@ -12,6 +12,38 @@ export default function RemotionStudioPage() {
     const [titleColor, setTitleColor] = useState("#8b5cf6");
     const [scrapeUrl, setScrapeUrl] = useState("");
     const [isScraping, setIsScraping] = useState(false);
+    const [isRendering, setIsRendering] = useState(false);
+
+    const handleRender = async () => {
+        setIsRendering(true);
+        try {
+            const response = await fetch('/api/render', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ titleText, titleColor }),
+            });
+            const data = await response.json();
+            if (data.success && data.url) {
+                // Trigger download
+                const link = document.createElement('a');
+                link.href = data.url;
+                link.download = data.url.split('/').pop() || 'render.mp4';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } else {
+                console.error("Render failed:", data.error, data.details);
+                alert("Render failed: " + (data.error || "Unknown error"));
+            }
+        } catch (error) {
+            console.error("Render error:", error);
+            alert("Render API connection error.");
+        } finally {
+            setIsRendering(false);
+        }
+    };
 
     const handleScrape = async () => {
         if (!scrapeUrl) return;
@@ -66,12 +98,14 @@ export default function RemotionStudioPage() {
                             Presets
                         </motion.button>
                         <motion.button
+                            onClick={handleRender}
+                            disabled={isRendering}
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
-                            className="px-4 py-2 bg-white text-black font-medium rounded-md shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:shadow-[0_0_25px_rgba(255,255,255,0.5)] transition-shadow flex items-center gap-2"
+                            className="px-4 py-2 bg-white text-black font-medium rounded-md shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:shadow-[0_0_25px_rgba(255,255,255,0.5)] transition-shadow flex items-center gap-2 disabled:opacity-50"
                         >
-                            <Download className="w-4 h-4" />
-                            Render MP4
+                            <Download className={`w-4 h-4 ${isRendering ? "animate-bounce" : ""}`} />
+                            {isRendering ? "Rendering..." : "Render MP4"}
                         </motion.button>
                     </div>
                 </header>
