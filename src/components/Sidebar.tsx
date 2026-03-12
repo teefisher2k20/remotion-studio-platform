@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { LayoutDashboard, Film, Settings, Bot, Webhook, Headphones, Brain, Cpu, Wand2, FolderOpen, Share2, Clapperboard, Users } from "lucide-react";
+import { LayoutDashboard, Film, Settings, Bot, Webhook, Headphones, Brain, Cpu, Wand2, FolderOpen, Share2, Clapperboard, Palette, Mic2, Subtitles } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -19,8 +19,10 @@ export default function Sidebar() {
         { name: "Auphonic Enhancements", href: "/auphonic", icon: <Headphones className="w-5 h-5" /> },
         { name: "Hugging Face", href: "/huggingface", icon: <Brain className="w-5 h-5" /> },
         { name: "ModelScope", href: "/modelscope", icon: <Cpu className="w-5 h-5" /> },
+        { name: "Brand Kit", href: "/brand", icon: <Palette className="w-5 h-5" /> },
+        { name: "Voice & TTS", href: "/voice", icon: <Mic2 className="w-5 h-5" /> },
+        { name: "Auto-Captions", href: "/captions", icon: <Subtitles className="w-5 h-5" /> },
         { name: "MCP Connections", href: "/mcp", icon: <Webhook className="w-5 h-5" /> },
-        { name: "Team Settings", href: "/team", icon: <Users className="w-5 h-5" /> },
         { name: "Settings", href: "/settings", icon: <Settings className="w-5 h-5" /> },
     ];
 

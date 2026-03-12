@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Share2, FileVideo, Youtube, Instagram, Twitter, CheckCircle2 } from "lucide-react";
 import Sidebar from "@/components/Sidebar";
 

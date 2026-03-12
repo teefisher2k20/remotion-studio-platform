@@ -9,6 +9,18 @@ export default function TimelineBuilderPage() {
     const [isPlaying, setIsPlaying] = useState(false);
     const [zoom, setZoom] = useState(1);
     const [isExporting, setIsExporting] = useState(false);
+    const [duration, setDuration] = useState(150);
+
+    const durationOptions = [
+        { label: "Short (5s)", frames: 150 },
+        { label: "Standard (15s)", frames: 450 },
+        { label: "Medium (30s)", frames: 900 },
+        { label: "Long (45s)", frames: 1350 },
+        { label: "1 Minute", frames: 1800 },
+        { label: "2 Minutes", frames: 3600 },
+        { label: "5 Minutes", frames: 9000 },
+        { label: "10 Minutes", frames: 18000 },
+    ];
 
     const handleExport = async () => {
         setIsExporting(true);
@@ -16,10 +28,10 @@ export default function TimelineBuilderPage() {
             const response = await fetch('/api/render', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ titleText: "Timeline Export", titleColor: "#8b5cf6" }),
+                body: JSON.stringify({ titleText: "Timeline Export", titleColor: "#8b5cf6", durationInFrames: duration }),
             });
             if (response.ok) {
-                alert("Timeline exported successfully! Check the dashboard or Video Renders view for the output.");
+                alert("Timeline export queued! The background worker is processing it. Check the Video Renders view for the output.");
             }
         } catch (error) {
             console.error("Export error:", error);
@@ -47,13 +59,25 @@ export default function TimelineBuilderPage() {
                         <h1 className="text-2xl font-bold tracking-tight">Timeline Builder</h1>
                         <p className="text-zinc-400 text-sm mt-1">Visually sequence your Remotion clips.</p>
                     </div>
-                    <button
-                        onClick={handleExport}
-                        disabled={isExporting}
-                        className="px-4 py-2 bg-white text-black font-medium rounded-md hover:bg-zinc-200 transition-colors text-sm disabled:opacity-50"
-                    >
-                        {isExporting ? "Exporting..." : "Export Timeline"}
-                    </button>
+                    <div className="flex items-center gap-3">
+                        <select
+                            aria-label="Video duration"
+                            value={duration}
+                            onChange={(e) => setDuration(Number(e.target.value))}
+                            className="bg-[#18181b] border border-white/10 text-white text-sm rounded-md px-3 py-2 cursor-pointer focus:outline-none focus:border-blue-500/50"
+                        >
+                            {durationOptions.map(opt => (
+                                <option key={opt.frames} value={opt.frames}>{opt.label}</option>
+                            ))}
+                        </select>
+                        <button
+                            onClick={handleExport}
+                            disabled={isExporting}
+                            className="px-4 py-2 bg-white text-black font-medium rounded-md hover:bg-zinc-200 transition-colors text-sm disabled:opacity-50"
+                        >
+                            {isExporting ? "Queuing..." : "Export Timeline"}
+                        </button>
+                    </div>
                 </header>
 
                 {/* Video Preview Area (Top Half) */}

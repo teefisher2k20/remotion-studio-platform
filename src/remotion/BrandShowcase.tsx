@@ -4,6 +4,7 @@ export const BrandShowcase: React.FC<{
     titleText: string;
     titleColor: string;
     logoUrl: string;
+    durationInFrames?: number;
 }> = ({ titleText, titleColor, logoUrl }) => {
     const frame = useCurrentFrame();
     const { fps } = useVideoConfig();

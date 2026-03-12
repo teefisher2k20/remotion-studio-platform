@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import { Search, Filter, MoreVertical, FileVideo, FileAudio, Download, Trash2, Cloud, Loader2 } from "lucide-react";
 import Sidebar from "@/components/Sidebar";
 import { supabase } from "@/lib/supabase";

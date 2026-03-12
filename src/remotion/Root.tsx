@@ -1,5 +1,18 @@
-import { Composition } from "remotion";
+import { Composition, CalculateMetadataFunction } from "remotion";
 import { BrandShowcase } from "./BrandShowcase";
+
+type Props = {
+    titleText: string;
+    titleColor: string;
+    logoUrl: string;
+    durationInFrames?: number;
+};
+
+const calculateMetadata: CalculateMetadataFunction<Props> = ({ props }) => {
+    return {
+        durationInFrames: props.durationInFrames || 150,
+    };
+};
 
 export const RemotionRoot: React.FC = () => {
     return (
@@ -7,14 +20,12 @@ export const RemotionRoot: React.FC = () => {
             <Composition
                 id="BrandShowcase"
                 component={BrandShowcase}
-                durationInFrames={150}
-                fps={30}
-                width={1920}
-                height={1080}
+                calculateMetadata={calculateMetadata}
                 defaultProps={{
                     titleText: "Next-Gen AI Video Studio",
                     titleColor: "#3b82f6",
                     logoUrl: "",
+                    durationInFrames: 150,
                 }}
             />
         </>
