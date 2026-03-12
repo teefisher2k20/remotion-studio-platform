@@ -1,3 +1,4 @@
+import React from "react";
 import { Composition, CalculateMetadataFunction } from "remotion";
 import { BrandShowcase } from "./BrandShowcase";
 

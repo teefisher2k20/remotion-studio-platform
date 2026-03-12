@@ -48,10 +48,11 @@ export async function POST(req: Request) {
             recordId: data ? data.id : fallbackJobId
         });
 
-    } catch (error: any) {
+    } catch (error: unknown) {
+        const message = error instanceof Error ? error.message : 'Unknown error';
         console.error('API Error:', error);
         return NextResponse.json(
-            { error: 'Failed to queue render', details: error.message },
+            { error: 'Failed to queue render', details: message },
             { status: 500 }
         );
     }

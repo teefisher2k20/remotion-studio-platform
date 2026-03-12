@@ -20,7 +20,7 @@ export async function POST(req: Request) {
             outputUrl: `/processed-${Date.now()}.mp4`
         });
 
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('AntiGravity MCP error:', error);
         return NextResponse.json({ error: 'Failed to process via AntiGravity worker' }, { status: 500 });
     }

@@ -4,19 +4,11 @@ import { renderMedia, selectComposition } from '@remotion/renderer';
 import path from 'path';
 import fs from 'fs';
 import { createClient } from '@supabase/supabase-js';
+import { connection } from '../lib/queue';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://xyzcompany.supabase.co';
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'public-anon-key';
 const supabase = createClient(supabaseUrl, supabaseKey);
-
-const redisUrl = process.env.REDIS_URL || 'redis://localhost:6379';
-function parseRedisUrl(url: string) {
-    try {
-        const parsed = new URL(url);
-        return { host: parsed.hostname || 'localhost', port: parseInt(parsed.port || '6379', 10), password: parsed.password || undefined };
-    } catch { return { host: 'localhost', port: 6379 }; }
-}
-const connection = parseRedisUrl(redisUrl);
 
 const worker = new Worker('render-queue', async job => {
     const { recordId, inputProps } = job.data as { recordId: string; inputProps: Record<string, unknown> };

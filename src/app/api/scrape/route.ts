@@ -95,11 +95,12 @@ export async function POST(req: Request) {
             }
         });
 
-    } catch (error: any) {
+    } catch (error: unknown) {
+        const message = error instanceof Error ? error.message : 'Unknown error';
         console.error('Scraping error:', error);
         return NextResponse.json({
             error: 'Failed to scrape website',
-            details: error.message
+            details: message
         }, { status: 500 });
     }
 }

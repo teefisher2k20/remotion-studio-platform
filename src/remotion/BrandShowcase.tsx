@@ -1,3 +1,4 @@
+import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig, Img, Sequence } from "remotion";
 
 export const BrandShowcase: React.FC<{

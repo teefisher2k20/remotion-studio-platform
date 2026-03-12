@@ -4,6 +4,16 @@ import { NextResponse } from 'next/server';
 const PEXELS_API = 'https://api.pexels.com/videos/search';
 const UNSPLASH_API = 'https://api.unsplash.com/search/photos';
 
+interface BrollResult {
+    id: string;
+    type: 'video' | 'photo';
+    keyword: string;
+    url: string;
+    thumbnail: string;
+    source: string;
+    alt?: string;
+}
+
 export async function POST(req: Request) {
     try {
         const body = await req.json();
@@ -21,7 +31,7 @@ export async function POST(req: Request) {
             return NextResponse.json({ success: true, mode: 'simulation', results: fakeResults.slice(0, perPage * 2) });
         }
 
-        const allResults: object[] = [];
+        const allResults: BrollResult[] = [];
 
         // Fetch from Pexels Videos
         if (pexelsKey && keywords.length > 0) {
