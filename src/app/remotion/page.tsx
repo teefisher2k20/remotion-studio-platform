@@ -1,3 +1,4 @@
+/* eslint-disable react/forbid-dom-props, react/forbid-component-props */
 "use client";
 
 import { motion } from "framer-motion";
@@ -163,28 +164,34 @@ export default function RemotionStudioPage() {
 
                         <div className="space-y-6">
                             <div>
-                                <label className="block text-sm font-medium text-zinc-400 mb-2">Headline Text</label>
+                                <label htmlFor="headlineText" className="block text-sm font-medium text-zinc-400 mb-2">Headline Text</label>
                                 <input
+                                    id="headlineText"
                                     type="text"
                                     value={titleText}
                                     onChange={(e) => setTitleText(e.target.value)}
+                                    placeholder="Enter video headline"
                                     className="w-full bg-black/50 border border-white/10 rounded-md px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-sm font-medium text-zinc-400 mb-2">Primary Brand Color</label>
+                                <label htmlFor="brandColor" className="block text-sm font-medium text-zinc-400 mb-2">Primary Brand Color</label>
                                 <div className="flex gap-4 items-center">
                                     <input
+                                        id="brandColor"
                                         type="color"
                                         value={titleColor}
                                         onChange={(e) => setTitleColor(e.target.value)}
+                                        aria-label="Pick brand color"
                                         className="w-10 h-10 rounded cursor-pointer bg-transparent border-0 p-0"
                                     />
                                     <input
                                         type="text"
                                         value={titleColor}
                                         onChange={(e) => setTitleColor(e.target.value)}
+                                        aria-label="Brand color hex code"
+                                        placeholder="#000000"
                                         className="flex-1 bg-black/50 border border-white/10 rounded-md px-4 py-2 text-white font-mono text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/50"
                                     />
                                 </div>

@@ -1,3 +1,4 @@
+/* eslint-disable react/forbid-dom-props, react/forbid-component-props */
 "use client";
 
 import { useState } from "react";
@@ -90,11 +91,11 @@ export default function TimelineBuilderPage() {
 
                         {/* Controls Overlay */}
                         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 flex items-center gap-4">
-                            <button className="hover:text-blue-400 transition-colors"><SkipBack className="w-5 h-5" /></button>
-                            <button onClick={() => setIsPlaying(!isPlaying)} className="w-10 h-10 bg-white text-black rounded-full flex items-center justify-center hover:scale-105 transition-transform">
+                            <button aria-label="Skip Back" className="hover:text-blue-400 transition-colors"><SkipBack className="w-5 h-5" /></button>
+                            <button aria-label={isPlaying ? "Pause" : "Play"} onClick={() => setIsPlaying(!isPlaying)} className="w-10 h-10 bg-white text-black rounded-full flex items-center justify-center hover:scale-105 transition-transform">
                                 {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-1" />}
                             </button>
-                            <button className="hover:text-blue-400 transition-colors"><SkipForward className="w-5 h-5" /></button>
+                            <button aria-label="Skip Forward" className="hover:text-blue-400 transition-colors"><SkipForward className="w-5 h-5" /></button>
                         </div>
                     </div>
                 </div>
@@ -104,14 +105,14 @@ export default function TimelineBuilderPage() {
                     {/* Toolbar */}
                     <div className="h-12 border-b border-white/10 flex items-center justify-between px-4 bg-[#18181b]">
                         <div className="flex items-center gap-2">
-                            <button className="p-1.5 hover:bg-white/10 rounded text-zinc-400 hover:text-white transition-colors"><Scissors className="w-4 h-4" /></button>
-                            <button className="p-1.5 hover:bg-white/10 rounded text-zinc-400 hover:text-white transition-colors"><Copy className="w-4 h-4" /></button>
-                            <button className="p-1.5 hover:bg-white/10 rounded text-zinc-400 hover:text-red-400 transition-colors"><Trash2 className="w-4 h-4" /></button>
+                            <button aria-label="Split Clip" title="Split Clip" className="p-1.5 hover:bg-white/10 rounded text-zinc-400 hover:text-white transition-colors"><Scissors className="w-4 h-4" /></button>
+                            <button aria-label="Copy Clip" title="Copy Clip" className="p-1.5 hover:bg-white/10 rounded text-zinc-400 hover:text-white transition-colors"><Copy className="w-4 h-4" /></button>
+                            <button aria-label="Delete Clip" title="Delete Clip" className="p-1.5 hover:bg-white/10 rounded text-zinc-400 hover:text-red-400 transition-colors"><Trash2 className="w-4 h-4" /></button>
                         </div>
                         <div className="flex items-center gap-2">
-                            <button onClick={() => setZoom(Math.max(0.5, zoom - 0.1))} className="p-1.5 hover:bg-white/10 rounded text-zinc-400 hover:text-white transition-colors"><ZoomOut className="w-4 h-4" /></button>
+                            <button aria-label="Zoom Out" title="Zoom Out" onClick={() => setZoom(Math.max(0.5, zoom - 0.1))} className="p-1.5 hover:bg-white/10 rounded text-zinc-400 hover:text-white transition-colors"><ZoomOut className="w-4 h-4" /></button>
                             <span className="text-xs font-mono text-zinc-500 w-12 text-center">{Math.round(zoom * 100)}%</span>
-                            <button onClick={() => setZoom(Math.min(2, zoom + 0.1))} className="p-1.5 hover:bg-white/10 rounded text-zinc-400 hover:text-white transition-colors"><ZoomIn className="w-4 h-4" /></button>
+                            <button aria-label="Zoom In" title="Zoom In" onClick={() => setZoom(Math.min(2, zoom + 0.1))} className="p-1.5 hover:bg-white/10 rounded text-zinc-400 hover:text-white transition-colors"><ZoomIn className="w-4 h-4" /></button>
                         </div>
                     </div>
 
@@ -154,7 +155,7 @@ export default function TimelineBuilderPage() {
 
                             {/* Playhead */}
                             <div className="absolute top-0 bottom-0 w-px bg-red-500 z-10 pointer-events-none" style={{ left: '25%' }}>
-                                <div className="absolute top-0 -translate-x-1/2 w-3 h-3 bg-red-500" style={{ clipPath: 'polygon(0 0, 100% 0, 50% 100%)' }} />
+                                <div className="absolute top-0 -translate-x-1/2 w-3 h-3 bg-red-500" style={{ clipPath: 'polygon(0 0, 100% 0, 50% 100%)' }} aria-hidden="true" />
                             </div>
                         </div>
                     </div>

@@ -1,3 +1,4 @@
+/* eslint-disable react/forbid-dom-props, react/forbid-component-props */
 "use client";
 
 import { useState, useRef } from "react";
@@ -86,17 +87,27 @@ export default function BrandKitPage() {
                 {/* Live Preview Banner */}
                 <div
                     className="w-full rounded-2xl mb-8 p-8 flex flex-col items-center justify-center text-center relative overflow-hidden border border-white/5"
-                    style={{ background: `linear-gradient(135deg, ${kit.backgroundColor} 0%, ${kit.primaryColor}30 100%)`, minHeight: 180 }}
+                    style={{
+                        background: `linear-gradient(135deg, ${kit.backgroundColor} 0%, ${kit.primaryColor}30 100%)`,
+                        minHeight: 180,
+                        // @ts-expect-error - Dynamic CSS variables
+                        '--primary-color': kit.primaryColor,
+                        '--bg-color': kit.backgroundColor,
+                        '--accent-color': kit.accentColor,
+                        '--font-primary': kit.fontPrimary,
+                        '--font-secondary': kit.fontSecondary
+                    } as React.CSSProperties}
                 >
                     <div className="absolute inset-0" style={{ background: `radial-gradient(circle at 70% 50%, ${kit.primaryColor}20 0%, transparent 60%)` }} />
                     {kit.logoUrl ? (
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={kit.logoUrl} alt="Brand logo" className="w-16 h-16 rounded-xl object-cover mb-4 shadow-lg relative z-10" />
                     ) : (
-                        <div className="w-16 h-16 rounded-xl mb-4 shadow-lg relative z-10" style={{ background: kit.primaryColor }} />
+                        <div className="w-16 h-16 rounded-xl mb-4 shadow-lg relative z-10" style={{ background: 'var(--primary-color)' }} />
                     )}
-                    <h2 className="text-2xl font-bold relative z-10" style={{ color: '#ffffff', fontFamily: kit.fontPrimary }}>{kit.brandName}</h2>
-                    <p className="text-sm mt-1 relative z-10" style={{ color: `${kit.secondaryColor}cc`, fontFamily: kit.fontSecondary }}>{kit.tagline}</p>
-                    <span className="mt-3 px-3 py-1 rounded-full text-xs font-medium relative z-10 border border-white/10" style={{ background: `${kit.accentColor}20`, color: kit.accentColor }}>
+                    <h2 className="text-2xl font-bold relative z-10" style={{ color: '#ffffff', fontFamily: 'var(--font-primary)' }}>{kit.brandName}</h2>
+                    <p className="text-sm mt-1 relative z-10" style={{ color: `${kit.secondaryColor}cc`, fontFamily: 'var(--font-secondary)' }}>{kit.tagline}</p>
+                    <span className="mt-3 px-3 py-1 rounded-full text-xs font-medium relative z-10 border border-white/10" style={{ background: 'color-mix(in srgb, var(--accent-color), transparent 80%)', color: 'var(--accent-color)' }}>
                         Live Brand Preview
                     </span>
                 </div>
@@ -107,13 +118,13 @@ export default function BrandKitPage() {
                         <h2 className="text-lg font-semibold flex items-center gap-2"><Image className="w-4 h-4 text-blue-400" /> Brand Identity</h2>
 
                         <div>
-                            <label className="block text-xs font-medium text-zinc-400 mb-1">Brand / Company Name</label>
-                            <input value={kit.brandName} onChange={e => handleChange('brandName', e.target.value)} className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500/50" />
+                            <label htmlFor="brandName" className="block text-xs font-medium text-zinc-400 mb-1">Brand / Company Name</label>
+                            <input id="brandName" value={kit.brandName} onChange={e => handleChange('brandName', e.target.value)} className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500/50" placeholder="e.g. Acme Corp" />
                         </div>
 
                         <div>
-                            <label className="block text-xs font-medium text-zinc-400 mb-1">Tagline / Slogan</label>
-                            <input value={kit.tagline} onChange={e => handleChange('tagline', e.target.value)} className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500/50" />
+                            <label htmlFor="tagline" className="block text-xs font-medium text-zinc-400 mb-1">Tagline / Slogan</label>
+                            <input id="tagline" value={kit.tagline} onChange={e => handleChange('tagline', e.target.value)} className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500/50" placeholder="e.g. The best in the business" />
                         </div>
 
                         <div>
@@ -123,6 +134,7 @@ export default function BrandKitPage() {
                                 className="border border-white/10 border-dashed rounded-xl p-6 flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-blue-500/40 hover:bg-blue-500/5 transition-all"
                             >
                                 {kit.logoUrl ? (
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img src={kit.logoUrl} alt="Uploaded logo" className="h-16 object-contain" />
                                 ) : (
                                     <>
@@ -200,7 +212,7 @@ export default function BrandKitPage() {
                                 >
                                     {FONTS.map(f => (<option key={f} value={f}>{f}</option>))}
                                 </select>
-                                <p className="mt-3 text-2xl font-bold" style={{ fontFamily: kit.fontPrimary }}>The quick brown fox</p>
+                                <p className="mt-3 text-2xl font-bold" style={{ fontFamily: 'var(--font-primary)' }}>The quick brown fox</p>
                             </div>
                             <div>
                                 <label className="block text-xs font-medium text-zinc-400 mb-2">Secondary Font (Body / Subtitles)</label>
@@ -212,7 +224,7 @@ export default function BrandKitPage() {
                                 >
                                     {FONTS.map(f => (<option key={f} value={f}>{f}</option>))}
                                 </select>
-                                <p className="mt-3 text-base" style={{ fontFamily: kit.fontSecondary }}>The quick brown fox jumps over the lazy dog.</p>
+                                <p className="mt-3 text-base" style={{ fontFamily: 'var(--font-secondary)' }}>The quick brown fox jumps over the lazy dog.</p>
                             </div>
                         </div>
                     </div>

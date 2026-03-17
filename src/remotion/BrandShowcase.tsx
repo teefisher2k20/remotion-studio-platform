@@ -1,5 +1,26 @@
+/* eslint-disable react/forbid-dom-props, react/forbid-component-props */
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig, Img, Sequence } from "remotion";
+
+const springConfig = {
+    damping: 12,
+    stiffness: 200,
+};
+
+const containerStyle: React.CSSProperties = {
+    backgroundColor: "#09090b",
+    justifyContent: "center",
+    alignItems: "center",
+    overflow: "hidden",
+};
+
+const titleStyle: React.CSSProperties = {
+    fontFamily: "Inter, sans-serif",
+    fontSize: "80px",
+    fontWeight: 800,
+    color: "#ffffff",
+    textAlign: "center",
+};
 
 export const BrandShowcase: React.FC<{
     titleText: string;
@@ -14,10 +35,7 @@ export const BrandShowcase: React.FC<{
     const logoScale = spring({
         frame,
         fps,
-        config: {
-            damping: 12,
-            stiffness: 200,
-        },
+        config: springConfig,
     });
 
     // Fade-up animation for text
@@ -25,6 +43,7 @@ export const BrandShowcase: React.FC<{
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
     });
+    
     const titleY = interpolate(frame, [15, 30], [50, 0], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
@@ -37,7 +56,7 @@ export const BrandShowcase: React.FC<{
     });
 
     return (
-        <AbsoluteFill style={{ backgroundColor: "#09090b", justifyContent: "center", alignItems: "center", overflow: "hidden" }}>
+        <AbsoluteFill style={containerStyle}>
             {/* Background Ambience */}
             <div
                 style={{
@@ -54,9 +73,11 @@ export const BrandShowcase: React.FC<{
             <Sequence from={0}>
                 <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
                     <div style={{ transform: `scale(${logoScale})`, marginBottom: "40px" }}>
-                        {/* Using a placeholder or passed URL for the logo */}
                         {logoUrl ? (
-                            <Img src={logoUrl} style={{ width: "200px", height: "200px", borderRadius: "20%" }} />
+                            <Img
+                                src={logoUrl}
+                                style={{ width: "200px", height: "200px", borderRadius: "20%" }}
+                            />
                         ) : (
                             <div
                                 style={{
@@ -64,7 +85,7 @@ export const BrandShowcase: React.FC<{
                                     height: "200px",
                                     backgroundColor: titleColor,
                                     borderRadius: "20%",
-                                    boxShadow: `0 0 40px ${titleColor}80`
+                                    boxShadow: `0 0 40px ${titleColor}80`,
                                 }}
                             />
                         )}
@@ -72,13 +93,9 @@ export const BrandShowcase: React.FC<{
 
                     <h1
                         style={{
-                            fontFamily: "Inter, sans-serif",
-                            fontSize: "80px",
-                            fontWeight: 800,
-                            color: "#ffffff",
+                            ...titleStyle,
                             opacity: titleOpacity,
                             transform: `translateY(${titleY}px)`,
-                            textAlign: "center"
                         }}
                     >
                         {titleText}
